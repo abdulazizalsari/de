@@ -4,7 +4,7 @@ Production-oriented corporate website and content management system for DE, buil
 
 ## Included in this first release
 
-- Responsive English public website with light and dark themes
+- Arabic-first public website with native RTL, English switching, and light/dark themes
 - Services and product landing pages managed from Filament
 - Private demo requests and contact messages
 - Rate-limited, validated forms with CSRF protection

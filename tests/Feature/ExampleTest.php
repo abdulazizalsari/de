@@ -17,5 +17,18 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+        $response->assertSee('lang="ar"', false);
+        $response->assertSee('dir="rtl"', false);
+    }
+
+    public function test_visitor_can_switch_to_english(): void
+    {
+        $this->get(route('language.switch', 'en'))
+            ->assertRedirect();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('lang="en"', false)
+            ->assertSee('Turn conversations into');
     }
 }

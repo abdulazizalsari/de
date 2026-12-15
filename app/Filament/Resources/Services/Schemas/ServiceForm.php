@@ -15,19 +15,35 @@ class ServiceForm
         return $schema
             ->components([
                 TextInput::make('title')
+                    ->label('English title')
+                    ->required(),
+                TextInput::make('title_ar')
+                    ->label('Arabic title')
                     ->required(),
                 TextInput::make('slug')
                     ->required(),
                 TextInput::make('icon'),
                 Textarea::make('summary')
+                    ->label('English summary')
+                    ->required()
+                    ->columnSpanFull(),
+                Textarea::make('summary_ar')
+                    ->label('Arabic summary')
                     ->required()
                     ->columnSpanFull(),
                 Textarea::make('content')
+                    ->label('English content')
+                    ->columnSpanFull(),
+                Textarea::make('content_ar')
+                    ->label('Arabic content')
                     ->columnSpanFull(),
                 FileUpload::make('image')
                     ->image(),
                 TextInput::make('seo_title'),
+                TextInput::make('seo_title_ar'),
                 Textarea::make('seo_description')
+                    ->columnSpanFull(),
+                Textarea::make('seo_description_ar')
                     ->columnSpanFull(),
                 Toggle::make('is_featured')
                     ->required(),

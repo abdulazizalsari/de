@@ -12,17 +12,25 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'slug', 'eyebrow', 'summary', 'description', 'features', 'image',
-        'status', 'seo_title', 'seo_description', 'is_featured', 'is_published', 'sort_order',
+        'name', 'name_ar', 'slug', 'eyebrow', 'eyebrow_ar', 'summary', 'summary_ar',
+        'description', 'description_ar', 'features', 'features_ar', 'image', 'status',
+        'seo_title', 'seo_title_ar', 'seo_description', 'seo_description_ar',
+        'is_featured', 'is_published', 'sort_order',
     ];
 
     protected function casts(): array
     {
         return [
             'features' => 'array',
+            'features_ar' => 'array',
             'is_featured' => 'boolean',
             'is_published' => 'boolean',
         ];
+    }
+
+    public function localized(string $field): mixed
+    {
+        return app()->isLocale('ar') ? ($this->{$field.'_ar'} ?: $this->{$field}) : $this->{$field};
     }
 
     public function demoRequests()

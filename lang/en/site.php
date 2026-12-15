@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'meta_title' => 'DE — AI Sales & Automation Solutions',
+    'meta_description' => 'AI-powered sales, automation, and business software solutions from Konya, Türkiye.',
+    'home' => 'Home', 'services' => 'Services', 'products' => 'Products', 'about' => 'About', 'contact' => 'Contact',
+    'request_demo' => 'Request a Demo', 'language' => 'العربية', 'theme' => 'Toggle theme', 'open_menu' => 'Open menu',
+    'hero_badge' => 'AI Sales & Automation Solutions', 'hero_title' => 'Turn conversations into', 'hero_highlight' => 'sales with AI.',
+    'hero_text' => 'We build AI-powered sales, automation, and business software solutions that help companies respond faster, reduce manual work, and grow efficiently.',
+    'explore_solutions' => 'Explore Solutions', 'business_intelligence' => 'DE Business Intelligence', 'live' => 'Live', 'leads' => 'Leads', 'response' => 'Response', 'tasks' => 'Tasks',
+    'what_we_do' => 'WHAT WE DO', 'solutions_title' => 'Technology that moves your business forward.',
+    'de_products' => 'DE PRODUCTS', 'products_title' => 'Software designed around real work.', 'view_all_products' => 'View all products', 'explore_product' => 'Explore product',
+    'why_de' => 'WHY DE', 'why_title' => 'Built for outcomes, not complexity.', 'why_text' => 'We connect AI, software, and business operations into practical systems your team can actually use.',
+    'why_items' => ['Real business needs', 'AI integrated into operations', 'Custom and scalable', 'Direct support', 'Secure environments', 'Clear implementation'],
+    'cta_title' => 'Ready to automate and grow?', 'cta_text' => 'Tell us where your sales or operations slow down. We will help you design the right solution.', 'request_consultation' => 'Request a Consultation', 'whatsapp_us' => 'WhatsApp Us',
+    'footer_text' => 'AI-powered sales, automation, and business software solutions built for real growth.', 'company' => 'Company', 'all_rights' => 'All rights reserved.',
+    'about_label' => 'ABOUT DE', 'about_title' => 'Practical technology for ambitious businesses.', 'about_text' => 'DE is a technology company based in Konya, Türkiye. We design AI-powered sales systems, business automation, custom software, websites, and e-commerce solutions around real operational needs.',
+    'clear' => 'Clear', 'clear_text' => 'Straightforward solutions and communication.', 'scalable' => 'Scalable', 'scalable_text' => 'Systems designed to grow with the business.', 'useful' => 'Useful', 'useful_text' => 'Technology measured by business outcomes.',
+    'contact_label' => 'CONTACT DE', 'contact_title' => 'Let’s build something useful.', 'contact_text' => 'Tell us about your sales, automation, or software challenge.', 'whatsapp_contact' => 'Contact on WhatsApp',
+    'full_name' => 'Full name', 'company_name' => 'Company', 'business_email' => 'Business email', 'phone' => 'Phone', 'subject' => 'Subject', 'your_message' => 'Your message', 'send_message' => 'Send message',
+    'services_page_title' => 'Services built for measurable progress.', 'services_page_text' => 'From AI sales assistants to custom business software, DE builds systems that remove friction and create momentum.', 'all_services' => 'All services', 'discuss_project' => 'Discuss your project',
+    'products_page_title' => 'DE software products.', 'products_page_text' => 'Focused business applications for sales, finance, communication, and operations.', 'all_products' => 'All products', 'de_product' => 'DE Product',
+    'core_capabilities' => 'Core capabilities', 'private_demo' => 'Private demo', 'coming_soon' => 'Coming soon', 'available' => 'Available',
+    'demo_title' => 'Request a private demo', 'demo_text' => 'Tell us about your business. We will contact you directly.', 'demo_question' => 'What would you like to improve?', 'send_demo' => 'Send demo request',
+    'contact_success' => 'Thank you. Your message has been sent.', 'demo_success' => 'Thank you. Your demo request has been received.',
+];

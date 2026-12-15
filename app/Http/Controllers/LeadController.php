@@ -23,7 +23,7 @@ class LeadController extends Controller
 
         DemoRequest::create($data);
 
-        return back()->with('success', 'Thank you. Your demo request has been received.');
+        return back()->with('success', __('site.demo_success'));
     }
 
     public function contact(Request $request): RedirectResponse
@@ -39,6 +39,6 @@ class LeadController extends Controller
 
         ContactMessage::create($data);
 
-        return back()->with('success', 'Thank you. Your message has been sent.');
+        return back()->with('success', __('site.contact_success'));
     }
 }

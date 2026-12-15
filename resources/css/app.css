@@ -23,3 +23,5 @@
 html { scroll-behavior: smooth; }
 body { background: #f8fbfa; color: #123b34; }
 .font-display { font-family: 'Montserrat', ui-sans-serif, system-ui, sans-serif; }
+html[dir='rtl'] body,
+html[dir='rtl'] .font-display { font-family: 'Noto Kufi Arabic', ui-sans-serif, system-ui, sans-serif; }
