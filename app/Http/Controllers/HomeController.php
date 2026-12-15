@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Product;
+use App\Models\Service;
+use Illuminate\View\View;
+
+class HomeController extends Controller
+{
+    public function index(): View
+    {
+        return view('home', [
+            'services' => Service::query()->where('is_published', true)->orderBy('sort_order')->get(),
+            'products' => Product::query()->where('is_published', true)->orderBy('sort_order')->get(),
+        ]);
+    }
+
+    public function services(): View
+    {
+        return view('services.index', ['services' => Service::query()->where('is_published', true)->orderBy('sort_order')->get()]);
+    }
+
+    public function service(Service $service): View
+    {
+        abort_unless($service->is_published, 404);
+
+        return view('services.show', compact('service'));
+    }
+
+    public function products(): View
+    {
+        return view('products.index', ['products' => Product::query()->where('is_published', true)->orderBy('sort_order')->get()]);
+    }
+
+    public function product(Product $product): View
+    {
+        abort_unless($product->is_published, 404);
+
+        return view('products.show', compact('product'));
+    }
+
+    public function contact(): View
+    {
+        return view('contact');
+    }
+}
