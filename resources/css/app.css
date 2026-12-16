@@ -10,13 +10,13 @@
 @theme {
     --font-sans: 'Readex Pro', ui-sans-serif, system-ui, sans-serif;
     --font-display: var(--font-sans);
-    --text-heading: clamp(1.875rem, 1.2rem + 3vw, 3.5rem);
+    --text-heading: clamp(2.5rem, 4vw, 4rem);
     --text-heading--line-height: 1.25;
     --text-section: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
     --text-section--line-height: 1.3;
     --text-card: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
     --text-card--line-height: 1.35;
-    --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --text-body: 17px;
     --text-small: clamp(0.9rem, 0.87rem + 0.15vw, 1rem);
     --text-label: max(14px, clamp(0.8rem, 0.78rem + 0.1vw, 0.9rem));
     --spacing-section: clamp(3rem, 1.5rem + 5vw, 6rem);
@@ -34,8 +34,8 @@
 
 html { scroll-behavior: smooth; }
 @layer base {
-    :root { --copy-leading: 1.6; }
-    :root[dir="rtl"] { --copy-leading: 1.7; }
+    :root { --copy-leading: 1.8; }
+    :root[dir="rtl"] { --copy-leading: 1.8; }
     body { @apply font-sans text-body; line-height: var(--copy-leading); overflow-wrap: anywhere; }
     h1 { @apply text-heading; }
     h2 { @apply text-section; }
@@ -48,7 +48,7 @@ html { scroll-behavior: smooth; }
 }
 
 @layer components {
-    .de-container { @apply mx-auto max-w-[1200px] px-5 lg:px-7; }
+    .de-container { @apply mx-auto max-w-[1280px] px-6; }
     .de-section { @apply py-section; }
     .de-eyebrow { @apply text-label font-bold ltr:tracking-[.14em] text-emerald-700 dark:text-emerald-300; }
     .de-title { @apply mt-3 font-display font-semibold text-[#062f2b] dark:text-white; }
