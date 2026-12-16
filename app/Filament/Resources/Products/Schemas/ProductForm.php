@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Products\Schemas;
 
+use App\Support\ProgramPhoto;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
@@ -47,7 +48,18 @@ class ProductForm
                     ->label('Arabic features')
                     ->columnSpanFull(),
                 FileUpload::make('image')
-                    ->image(),
+                    ->label('Program photo / صورة البرنامج')
+                    ->image()
+                    ->disk('public')
+                    ->visibility('public')
+                    ->directory('programs')
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                    ->maxSize(5120)
+                    ->helperText('JPG, PNG, WebP · 5 MB · 3:2')
+                    ->saveUploadedFileUsing(static fn ($file): string => ProgramPhoto::store($file))
+                    ->columnSpanFull(),
+                TextInput::make('image_alt_ar')->label('النص البديل للصورة')->maxLength(255),
+                TextInput::make('image_alt')->label('Image alt text (English)')->maxLength(255),
                 Select::make('status')
                     ->options([
                         'coming_soon' => 'Coming soon',

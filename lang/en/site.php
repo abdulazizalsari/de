@@ -1,6 +1,16 @@
 <?php
 
 return [
+    'close' => 'Close menu', 'up' => 'Back to top', 'privacy' => 'Privacy policy', 'terms' => 'Terms of use',
+    'growth_heading' => 'Ready to Grow Your Business?',
+    'service_lines' => [
+        'ai-sales-assistants' => 'Qualify leads and answer questions',
+        'whatsapp-chat-automation' => 'Connect chats to your workflows',
+        'crm-sales-automation' => 'Track leads and quotations',
+        'business-process-automation' => 'Automate repetitive tasks',
+        'websites-ecommerce' => 'Turn visits into orders',
+        'custom-ai-software' => 'AI tailored to your operations',
+    ],
     'meta_title' => 'DE — AI Sales & Automation Solutions',
     'meta_description' => 'AI-powered sales, automation, and business software solutions from Konya, Türkiye.',
     'home' => 'Home', 'services' => 'Services', 'products' => 'Products', 'about' => 'About', 'contact' => 'Contact',
@@ -8,10 +18,17 @@ return [
     'hero_badge' => 'AI Sales & Automation Solutions', 'hero_title' => 'Turn conversations into', 'hero_highlight' => 'sales with AI.',
     'hero_text' => 'We build AI-powered sales, automation, and business software solutions that help companies respond faster, reduce manual work, and grow efficiently.',
     'explore_solutions' => 'Explore Solutions', 'business_intelligence' => 'DE Business Intelligence', 'live' => 'Live', 'leads' => 'Leads', 'response' => 'Response', 'tasks' => 'Tasks',
+    'learn_more' => 'Learn more', 'cta_label' => 'DE FOR BUSINESS',
     'what_we_do' => 'WHAT WE DO', 'solutions_title' => 'Technology that moves your business forward.',
     'de_products' => 'DE PRODUCTS', 'products_title' => 'Software designed around real work.', 'view_all_products' => 'View all products', 'explore_product' => 'Explore product',
     'why_de' => 'WHY DE', 'why_title' => 'Built for outcomes, not complexity.', 'why_text' => 'We connect AI, software, and business operations into practical systems your team can actually use.',
     'why_items' => ['Real business needs', 'AI integrated into operations', 'Custom and scalable', 'Direct support', 'Secure environments', 'Clear implementation'],
+    'how_we_work' => 'HOW WE WORK', 'process_title' => 'From an idea to a system your team can use.', 'process_text' => 'We start by understanding how your business works, then build a clear solution your team can rely on every day.',
+    'process_steps' => [
+        ['title' => 'Understand the work', 'text' => 'We map the customer journey, recurring tasks, and the points that consume your team’s time.'],
+        ['title' => 'Design the solution', 'text' => 'We define the tools, integrations, and reporting that match your goals.'],
+        ['title' => 'Launch and improve', 'text' => 'We implement the system, measure results, and refine it as your business grows.'],
+    ],
     'cta_title' => 'Ready to automate and grow?', 'cta_text' => 'Tell us where your sales or operations slow down. We will help you design the right solution.', 'request_consultation' => 'Request a Consultation', 'whatsapp_us' => 'WhatsApp Us',
     'footer_text' => 'AI-powered sales, automation, and business software solutions built for real growth.', 'company' => 'Company', 'all_rights' => 'All rights reserved.',
     'about_label' => 'ABOUT DE', 'about_title' => 'Practical technology for ambitious businesses.', 'about_text' => 'DE is a technology company based in Konya, Türkiye. We design AI-powered sales systems, business automation, custom software, websites, and e-commerce solutions around real operational needs.',

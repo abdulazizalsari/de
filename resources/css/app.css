@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import './solutions.css';
+@import './navigation.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -6,8 +8,18 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Readex Pro', ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-sans);
+    --text-heading: clamp(1.875rem, 1.2rem + 3vw, 3.5rem);
+    --text-heading--line-height: 1.25;
+    --text-section: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+    --text-section--line-height: 1.3;
+    --text-card: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    --text-card--line-height: 1.35;
+    --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --text-small: clamp(0.9rem, 0.87rem + 0.15vw, 1rem);
+    --text-label: max(14px, clamp(0.8rem, 0.78rem + 0.1vw, 0.9rem));
+    --spacing-section: clamp(3rem, 1.5rem + 5vw, 6rem);
     --color-de-950: #062f2b;
     --color-de-900: #064e45;
     --color-de-800: #08695b;
@@ -21,7 +33,41 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 html { scroll-behavior: smooth; }
-body { background: #f8fbfa; color: #123b34; }
-.font-display { font-family: 'Montserrat', ui-sans-serif, system-ui, sans-serif; }
-html[dir='rtl'] body,
-html[dir='rtl'] .font-display { font-family: 'Noto Kufi Arabic', ui-sans-serif, system-ui, sans-serif; }
+@layer base {
+    :root { --copy-leading: 1.6; }
+    :root[dir="rtl"] { --copy-leading: 1.7; }
+    body { @apply font-sans text-body; line-height: var(--copy-leading); overflow-wrap: anywhere; }
+    h1 { @apply text-heading; }
+    h2 { @apply text-section; }
+    h3 { @apply text-card; }
+    p { max-inline-size: 65ch; }
+    header, footer, button, small, a { @apply text-small; }
+    a { @apply font-semibold; }
+    a p { font-weight: 400; }
+    input, textarea, select { min-inline-size: 0; max-inline-size: 100%; }
+}
+
+@layer components {
+    .de-container { @apply mx-auto max-w-[1200px] px-5 lg:px-7; }
+    .de-section { @apply py-section; }
+    .de-eyebrow { @apply text-label font-bold ltr:tracking-[.14em] text-emerald-700 dark:text-emerald-300; }
+    .de-title { @apply mt-3 font-display font-semibold text-[#062f2b] dark:text-white; }
+    .de-copy { @apply mt-4 text-body text-[#4A5A54] dark:text-emerald-50/75; }
+    .de-card, .de-card-glass { @apply rounded-[20px] border border-emerald-950/10 bg-white/75 shadow-[0_1px_2px_rgba(6,52,38,.04),0_18px_44px_-18px_rgba(6,52,38,.14)] backdrop-blur-xl motion-reduce:transition-none dark:border-white/10 dark:bg-white/[.05]; }
+    .de-card-featured { @apply rounded-[20px] border border-emerald-300/20 bg-[#064e45] text-white shadow-[0_2px_4px_rgba(6,52,38,.10),0_24px_52px_-18px_rgba(6,52,38,.34)] motion-reduce:transition-none; }
+    .de-card-glass p { @apply text-[#4A5A54] dark:text-emerald-50/75; }
+    .de-card-featured .de-icon { @apply border-white/15 bg-white/10 text-emerald-100; }
+    .de-card-featured p { @apply text-emerald-50/80; }
+    .de-card-featured a { @apply text-emerald-100; }
+    .de-glass-panel { @apply rounded-xl border border-white/25 bg-[#063f37]/70 shadow-[0_12px_30px_rgba(0,0,0,.18)] backdrop-blur-xl; }
+    .de-glass-light { @apply flex min-h-28 flex-col items-center justify-center rounded-2xl border border-white/80 bg-white/60 shadow-[0_12px_30px_rgba(6,52,38,.08)] backdrop-blur-xl; }
+    .de-glass-light strong { @apply mt-3 text-small font-semibold text-[#123b34]; }
+    .de-mini-icon { @apply flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-800/10 bg-[#EEF5F1]/80 text-emerald-800; }
+    .de-mini-icon svg { @apply h-6 w-6; }
+    .de-icon { @apply flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-800/10 bg-[#EEF5F1] text-emerald-800 dark:border-emerald-300/10 dark:bg-emerald-300/10 dark:text-emerald-200; }
+    .de-primary { @apply inline-flex min-h-12 items-center justify-center rounded-xl bg-[#064e45] px-6 text-small font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500; }
+    .de-ghost { @apply inline-flex min-h-12 items-center justify-center rounded-xl border border-[#D8E2DD] bg-white px-6 text-small font-semibold text-[#123b34] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:border-white/15 dark:bg-transparent dark:text-white; }
+}
+
+.hero-grid { background-image: radial-gradient(rgba(6,78,69,.13) 1px, transparent 1px); background-size: 18px 18px; mask-image: radial-gradient(ellipse at center, black 5%, transparent 72%); }
+.cta-line { background: linear-gradient(90deg, transparent, rgba(167,243,208,.42), transparent); }

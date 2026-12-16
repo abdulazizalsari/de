@@ -23,7 +23,7 @@ class ProductsTable
                     ->searchable(),
                 TextColumn::make('eyebrow')
                     ->searchable(),
-                ImageColumn::make('image'),
+                ImageColumn::make('image')->disk('public')->visibility('public'),
                 TextColumn::make('status')
                     ->searchable(),
                 TextColumn::make('seo_title')

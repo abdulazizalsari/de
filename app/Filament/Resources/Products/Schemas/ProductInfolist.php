@@ -25,7 +25,7 @@ class ProductInfolist
                 TextEntry::make('features')
                     ->placeholder('-')
                     ->columnSpanFull(),
-                ImageEntry::make('image')
+                ImageEntry::make('image')->disk('public')->visibility('public')
                     ->placeholder('-'),
                 TextEntry::make('status'),
                 TextEntry::make('seo_title')

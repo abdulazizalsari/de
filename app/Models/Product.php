@@ -13,7 +13,7 @@ class Product extends Model
 
     protected $fillable = [
         'name', 'name_ar', 'slug', 'eyebrow', 'eyebrow_ar', 'summary', 'summary_ar',
-        'description', 'description_ar', 'features', 'features_ar', 'image', 'status',
+        'description', 'description_ar', 'features', 'features_ar', 'image', 'image_alt', 'image_alt_ar', 'status',
         'seo_title', 'seo_title_ar', 'seo_description', 'seo_description_ar',
         'is_featured', 'is_published', 'sort_order',
     ];

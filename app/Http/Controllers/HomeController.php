@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Service;
+use App\Models\Stat;
+use App\Models\Setting;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -13,6 +16,8 @@ class HomeController extends Controller
         return view('home', [
             'services' => Service::query()->where('is_published', true)->orderBy('sort_order')->get(),
             'products' => Product::query()->where('is_published', true)->orderBy('sort_order')->get(),
+            'stats' => Cache::rememberForever('de.home.stats', fn () => Stat::query()->visible()->get()),
+            'statsEnabled' => Cache::rememberForever('de.home.stats.enabled', fn () => (bool) optional(Setting::query()->where('key', 'homepage_stats_enabled')->first())->value),
         ]);
     }
 

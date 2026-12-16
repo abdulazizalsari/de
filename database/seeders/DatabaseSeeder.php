@@ -58,5 +58,7 @@ class DatabaseSeeder extends Seeder
         foreach (['company_name' => 'DE', 'phone' => '+90 552 899 99 08', 'whatsapp' => '905528999908', 'location' => 'Konya, Türkiye'] as $key => $value) {
             Setting::updateOrCreate(['key' => $key], ['value' => $value, 'group' => 'general']);
         }
+
+        $this->call(HomepageStatsSeeder::class);
     }
 }
