@@ -32,4 +32,6 @@
         </div>
     </div>
 </section>
+@include('partials.home.engagement')
+@include('partials.home.security')
 @endsection

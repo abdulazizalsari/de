@@ -32,4 +32,6 @@
         </div>
     </div>
 </section>
+@include('partials.home.scenarios')
+@include('partials.home.integrations')
 @endsection

@@ -38,6 +38,7 @@
 </section>
 @include('partials.solutions')
 @include('partials.home.comparison')
+@include('partials.home.scenarios')
 <section class="de-process relative overflow-hidden px-5">
     <div class="de-container">
         <div class="de-process-panel">
@@ -64,6 +65,7 @@
     </div>
 </section>
 <section class="de-section px-5"><div class="de-container"><div class="flex flex-wrap items-end justify-between gap-5 de-reveal"><div><span class="de-eyebrow">{{ __('site.de_products') }}</span><h2 class="de-title">{{ __('site.products_title') }}</h2></div><a href="{{ route('products.index') }}" class="inline-flex min-h-11 items-center text-small font-semibold text-emerald-700">{{ __('site.view_all_products') }} <x-de-icon name="arrow" class="inline-block ms-1" /></a></div><div class="mt-10 grid gap-5 lg:grid-cols-3">@foreach($products as $product)<a href="{{ route('products.show', $product) }}" class="de-card de-reveal group flex flex-col overflow-hidden"><x-program-photo :product="$product" /><div class="flex flex-1 flex-col p-6 sm:p-7"><span class="self-start rounded-lg bg-[#EEF5F1] px-2.5 py-1 text-label font-semibold text-emerald-800">{{ __('site.'.$product->status) }}</span><h3 class="mt-5 font-display font-semibold">{{ $product->localized('name') }}</h3><p class="mt-3 text-small text-[#4A5A54] dark:text-emerald-50/75">{{ $product->localized('summary') }}</p><span class="mt-auto pt-7 inline-block text-small font-semibold text-emerald-700">{{ __('site.explore_product') }} <x-de-icon name="arrow" class="inline-block ms-1" /></span></div></a>@endforeach</div></div></section>
+@include('partials.home.integrations')
 <section data-deep class="bg-[#063f37] px-5 de-section text-white">
     <div class="de-container grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
         <div class="de-reveal">
@@ -85,7 +87,9 @@
     </div>
 </section>
 @include('partials.home.industries')
+@include('partials.home.engagement')
 @include('partials.home.commitments')
+@include('partials.home.security')
 <section class="px-5">
     <div class="de-container">
         <div class="de-home-cta de-reveal flex flex-col items-start gap-6 rounded-[28px] p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">

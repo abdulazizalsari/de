@@ -19,6 +19,15 @@
                     </div>
                 </x-glass-card>
             @endforeach
+            <x-glass-card :href="route('contact')" :featured="true">
+                <span class="de-art shrink-0" aria-hidden="true">
+                    <x-de-icon name="sliders" class="size-6" />
+                </span>
+                <div class="min-w-0">
+                    <h3 class="text-balance font-semibold">{{ __('site.solutions_extra_card.title') }}</h3>
+                    <p class="mt-1 text-small">{{ __('site.solutions_extra_card.text') }}</p>
+                </div>
+            </x-glass-card>
         </div>
         @if($statsEnabled && $stats->contains(fn ($item) => filled($item->value)))
             <dl class="de-metrics relative grid grid-cols-2 overflow-hidden text-center sm:grid-cols-4">

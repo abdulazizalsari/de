@@ -43,4 +43,19 @@
         </div>
     </div>
 </section>
+@include('partials.home.security')
+<section class="px-5 pb-section">
+    <div class="de-container">
+        <div class="de-home-cta de-reveal flex flex-col items-start gap-6 rounded-[28px] p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-xl">
+                <h2 class="font-display text-[clamp(1.5rem,1.1rem+1.3vw,2.1rem)] font-semibold leading-tight text-[#062f2b] dark:text-white">{{ __('site.cta_title') }}</h2>
+                <p class="mt-3 text-body leading-8 text-[#4A5A54] dark:text-emerald-50/75">{{ __('site.cta_text') }}</p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+                <a href="{{ route('contact') }}" class="de-primary">{{ __('site.request_consultation') }} <x-de-icon name="arrow" class="ms-2 size-4" /></a>
+                <a href="{{ route('services.index') }}" class="de-ghost">{{ __('site.services') }}</a>
+            </div>
+        </div>
+    </div>
+</section>
 @endsection

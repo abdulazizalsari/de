@@ -2,10 +2,17 @@
 <section class="de-compare relative overflow-hidden px-5 de-section" aria-labelledby="compare-heading">
     <div class="pointer-events-none absolute -start-24 top-20 -z-10 size-72 rounded-full bg-emerald-300/15 blur-3xl"></div>
     <div class="de-container">
-        <div class="max-w-2xl de-reveal">
-            <span class="de-eyebrow">{{ $compare['label'] }}</span>
-            <h2 id="compare-heading" class="de-title">{{ $compare['title'] }}</h2>
-            <p class="de-copy">{{ $compare['text'] }}</p>
+        <div class="de-reveal relative overflow-hidden rounded-[24px] bg-[#063f37] px-6 py-7 text-white shadow-[0_22px_50px_-24px_rgba(6,52,38,.45)] sm:px-9 sm:py-8">
+            <span class="pointer-events-none absolute -end-16 -top-16 -z-0 size-52 rounded-full bg-emerald-300/15 blur-3xl" aria-hidden="true"></span>
+            @if(filled($compare['label'] ?? null))
+                <span class="de-eyebrow relative z-10 text-emerald-200">{{ $compare['label'] }}</span>
+            @endif
+            <h2 id="compare-heading" class="de-title relative z-10 !mt-0 !text-white">{{ $compare['title'] }}</h2>
+            <div class="relative z-10 mt-4 flex items-center gap-2" aria-hidden="true">
+                <span class="h-1 w-24 rounded-full bg-gradient-to-l from-emerald-300 via-teal-200 to-emerald-500/30 ltr:bg-gradient-to-r"></span>
+                <span class="size-1.5 rounded-full bg-emerald-300"></span>
+            </div>
+            <p class="de-copy relative z-10 max-w-2xl !text-emerald-50/80">{{ $compare['text'] }}</p>
         </div>
 
         <div class="de-compare-grid relative mt-10 grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6">

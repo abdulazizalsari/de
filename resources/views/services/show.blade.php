@@ -6,24 +6,40 @@
     $image = \App\Support\Media::generated('service-'.$service->slug) ?? $service->imageUrl();
     $options = \App\Models\Setting::publicOptions();
     $whatsapp = preg_replace('/\D/', '', (string) ($options['whatsapp'] ?? ''));
+    $sl = __('site.service_landing');
+    $waUrl = $whatsapp ? 'https://wa.me/'.$whatsapp.'?text='.rawurlencode($sl['whatsapp_prefill'].$service->localized('title')) : null;
 @endphp
 <section class="relative overflow-hidden px-5 pt-10 pb-section">
     <div class="hero-grid pointer-events-none absolute inset-0 -z-10"></div>
+    <div class="pointer-events-none absolute end-[6%] top-12 -z-10 size-80 rounded-full bg-emerald-300/20 blur-3xl"></div>
     <div class="de-container">
         <a class="inline-flex min-h-11 items-center gap-2 text-small font-semibold text-emerald-700 dark:text-emerald-300" href="{{ route('services.index') }}">
             <span aria-hidden="true">←</span><span aria-hidden="true" class="hidden rtl:inline">→</span>{{ __('site.all_services') }}
         </a>
         <div class="mt-6 grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr]">
             <div class="de-reveal">
-                <span class="de-eyebrow">{{ __('site.services') }} · DE</span>
-                <h1 class="mt-4 font-display font-semibold text-[#062f2b] dark:text-white">{{ $service->localized('title') }}</h1>
+                <span class="inline-flex items-center gap-2 rounded-full border border-emerald-800/15 bg-[#EEF5F1]/90 px-4 py-1.5 text-label font-bold text-emerald-800 dark:border-emerald-300/20 dark:bg-emerald-300/10 dark:text-emerald-200">{{ __('site.services') }} · DE</span>
+                <h1 class="mt-5 font-display font-semibold text-[#062f2b] dark:text-white">{{ $service->localized('title') }}</h1>
                 <p class="de-copy max-w-xl">{{ $service->localized('summary') }}</p>
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('contact') }}" class="de-primary">{{ __('site.request_consultation') }}</a>
-                    @if($whatsapp)
-                        <a href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" class="de-ghost">{{ __('site.whatsapp_us') }}</a>
+                    <a href="{{ route('contact') }}" class="de-primary">{{ __('site.request_consultation') }} <x-de-icon name="arrow" class="ms-2 size-4" /></a>
+                    @if($waUrl)
+                        <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="de-ghost">
+                            <x-de-icon name="whatsapp" class="me-2 size-4 text-emerald-700 dark:text-emerald-300" />
+                            {{ __('site.whatsapp_us') }}
+                        </a>
                     @endif
                 </div>
+                <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2.5">
+                    @foreach($sl['trust_points'] as $point)
+                        <li class="inline-flex items-center gap-2 text-label font-medium text-[#365c50] dark:text-emerald-50/75">
+                            <span class="flex size-4 shrink-0 items-center justify-center rounded-full bg-emerald-700/10 text-emerald-700 dark:bg-emerald-300/15 dark:text-emerald-300" aria-hidden="true">
+                                <x-de-icon name="check" class="size-3" />
+                            </span>
+                            {{ $point }}
+                        </li>
+                    @endforeach
+                </ul>
             </div>
             <div class="de-reveal">
                 @if($image)
@@ -61,12 +77,39 @@
             </aside>
         </div>
 
-        <div class="mt-14 flex flex-wrap items-center justify-between gap-6 rounded-[26px] bg-[#063f37] p-7 text-white sm:p-9">
-            <div class="max-w-xl">
-                <h2 class="font-display font-semibold">{{ __('site.service_cta_title') }}</h2>
-                <p class="mt-2 text-emerald-50/75">{{ __('site.service_cta_text') }}</p>
+        <div class="de-reveal relative mt-14 overflow-hidden rounded-[28px] bg-[#063f37] p-7 text-white shadow-[0_26px_58px_-22px_rgba(6,52,38,.45)] sm:p-10">
+            <span class="pointer-events-none absolute -end-16 -top-16 size-56 rounded-full bg-emerald-300/15 blur-3xl" aria-hidden="true"></span>
+            <div class="relative grid items-center gap-8 lg:grid-cols-[1.15fr_.85fr]">
+                <div>
+                    <h2 class="de-title !mt-0 !text-white">{{ __('site.service_cta_title') }}</h2>
+                    <div class="mt-4 flex items-center gap-2" aria-hidden="true">
+                        <span class="h-1 w-24 rounded-full bg-gradient-to-l from-emerald-300 via-teal-200 to-emerald-500/30 ltr:bg-gradient-to-r"></span>
+                        <span class="size-1.5 rounded-full bg-emerald-300"></span>
+                    </div>
+                    <p class="de-copy !text-emerald-50/80">{{ __('site.service_cta_text') }}</p>
+                    <div class="mt-7 flex flex-wrap gap-3">
+                        <a href="{{ route('contact') }}" class="inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-6 text-small font-semibold text-[#064e3b] transition-transform hover:-translate-y-0.5">
+                            {{ __('site.request_consultation') }} <x-de-icon name="arrow" class="ms-2 size-4" />
+                        </a>
+                        @if($waUrl)
+                            <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/25 px-5 text-small font-semibold text-white transition-colors hover:bg-white/10">
+                                <x-de-icon name="whatsapp" class="me-2 size-4" />
+                                {{ __('site.whatsapp_us') }}
+                            </a>
+                        @endif
+                    </div>
+                </div>
+                <ul class="grid gap-3">
+                    @foreach($sl['deliverables'] as $item)
+                        <li class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[.06] p-3.5 text-small text-emerald-50/90">
+                            <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-300/15 text-emerald-200" aria-hidden="true">
+                                <x-de-icon name="check" class="size-3.5" />
+                            </span>
+                            <span>{{ $item }}</span>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
-            <a href="{{ route('contact') }}" class="de-primary bg-white !text-[#064e3b]">{{ __('site.request_consultation') }}</a>
         </div>
 
         @if($others->isNotEmpty())
