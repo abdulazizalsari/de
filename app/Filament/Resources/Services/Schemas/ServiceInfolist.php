@@ -22,6 +22,33 @@ class ServiceInfolist
                 TextEntry::make('content')
                     ->placeholder('-')
                     ->columnSpanFull(),
+                TextEntry::make('problem')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('problem_ar')
+                    ->label('Arabic problem')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('solution')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('solution_ar')
+                    ->label('Arabic solution')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('example')
+                    ->label('Illustrative example')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('example_ar')
+                    ->label('Arabic illustrative example')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('audience')
+                    ->placeholder('-'),
+                TextEntry::make('audience_ar')
+                    ->label('Arabic audience')
+                    ->placeholder('-'),
                 ImageEntry::make('image')
                     ->placeholder('-'),
                 TextEntry::make('seo_title')

@@ -125,7 +125,7 @@
     .de-solution > div {max-width:100%}
     .de-art {width:64px;height:54px}
 }
-@media (width >= 64rem) {
+@media (width >= 1400px) {
     .de-offerings > :nth-child(4n+1):nth-last-child(2) {grid-column-start:2}
 }
 .dark .de-solutions {background:radial-gradient(ellipse at 20% 38%,#05966952,transparent 50%),radial-gradient(ellipse at 90% 76%,#064e3b90,transparent 40%),#041f1c;color:white}

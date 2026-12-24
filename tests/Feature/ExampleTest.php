@@ -29,6 +29,16 @@ class ExampleTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('lang="en"', false)
-            ->assertSee('Turn conversations into');
+            ->assertSee('We automate your sales')
+            ->assertSee('Digital East');
+    }
+
+    public function test_privacy_page_is_available(): void
+    {
+        $this->get(route('privacy'))
+            ->assertOk()
+            ->assertSee('سياسة الخصوصية')
+            ->assertSee('Digital East')
+            ->assertSee('KVKK');
     }
 }

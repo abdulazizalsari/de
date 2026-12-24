@@ -1,4 +1,5 @@
 import './bootstrap';
+import './whatsapp';
 
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -45,14 +46,21 @@ drawer.addEventListener('keydown', e => {
 desktop.addEventListener('change', () => { if (desktop.matches && drawer.open) drawer.close(); });
 
 let frame;
+let lastY = Math.max(0, scrollY);
 function updateScroll() {
     if (frame) return;
     frame = requestAnimationFrame(() => {
         frame = 0;
+        const y = Math.max(0, scrollY);
         const limit = Math.max(1, root.scrollHeight - innerHeight);
-        header.classList.toggle('is-scrolled', scrollY > 24);
-        bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, scrollY / limit)) + ')';
-        topButton.hidden = scrollY <= 600;
+        header.classList.toggle('is-scrolled', y > 24);
+        if (!root.classList.contains('menu-open')) {
+            if (y > lastY + 2 && y > 160) header.classList.add('is-hidden');
+            else if (y < lastY - 2 || y <= 160) header.classList.remove('is-hidden');
+        }
+        lastY = y;
+        bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, y / limit)) + ')';
+        topButton.hidden = y <= 600;
     });
 }
 window.addEventListener('scroll', updateScroll, { passive: true });

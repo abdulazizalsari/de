@@ -19,13 +19,19 @@ class ContactMessagesTable
                     ->searchable(),
                 TextColumn::make('company')
                     ->searchable(),
+                TextColumn::make('business_type')
+                    ->label('Business type')
+                    ->searchable()
+                    ->toggleable(),
                 TextColumn::make('email')
                     ->label('Email address')
-                    ->searchable(),
+                    ->searchable()
+                    ->placeholder('-'),
                 TextColumn::make('phone')
                     ->searchable(),
                 TextColumn::make('subject')
-                    ->searchable(),
+                    ->searchable()
+                    ->toggleable(),
                 TextColumn::make('status')
                     ->searchable(),
                 TextColumn::make('created_at')

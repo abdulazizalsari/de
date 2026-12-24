@@ -32,5 +32,6 @@
     <main>@yield('content')</main>
 
     @include('partials.footer')
+    @include('partials.whatsapp-widget')
 </body>
 </html>

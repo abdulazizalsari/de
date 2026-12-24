@@ -5,8 +5,9 @@
                 {{ __('site.what_we_do') }}
             </span>
             <h2 id="solution-heading" class="mt-3 text-balance font-semibold">{{ __('site.solutions_title') }}</h2>
+            <p class="mx-auto mt-3 max-w-2xl text-small leading-8 text-[#365c50] dark:text-emerald-50/70">{{ __('site.solutions_text') }}</p>
         </div>
-        <div class="de-offerings mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        <div class="de-offerings mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
             @foreach($services as $service)
                 <x-glass-card :href="route('services.show', $service)" :featured="$loop->first">
                     <span class="de-art shrink-0" aria-hidden="true">

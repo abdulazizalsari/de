@@ -25,6 +25,12 @@
             <rect x="46" y="38" width="22" height="17" rx="5" fill="var(--light)"/>
             <path d="m52 46 4 4 6-7"/>
             @break
+        @case('programming-website-design')
+            <rect x="5" y="8" width="52" height="39" rx="4" fill="var(--detail)"/>
+            <path fill="currentColor" d="M6 18v-7l3-3h44l4 3v7Z"/>
+            <path stroke="white" stroke-dasharray="1 4" d="M11 13h12"/>
+            <path stroke-width="3" d="m22 26-7 7 7 7m14-14 7 7-7 7m-4-17-6 20"/>
+            @break
         @case('websites-ecommerce')
             <rect x="5" y="8" width="52" height="39" rx="4" fill="var(--detail)"/>
             <path fill="currentColor" d="M6 18v-7l3-3h44l4 3v7Z"/>

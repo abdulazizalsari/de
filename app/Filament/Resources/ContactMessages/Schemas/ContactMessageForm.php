@@ -15,14 +15,14 @@ class ContactMessageForm
                 TextInput::make('name')
                     ->required(),
                 TextInput::make('company'),
+                TextInput::make('business_type')
+                    ->label('Business type'),
                 TextInput::make('email')
                     ->label('Email address')
-                    ->email()
-                    ->required(),
+                    ->email(),
                 TextInput::make('phone')
                     ->tel(),
-                TextInput::make('subject')
-                    ->required(),
+                TextInput::make('subject'),
                 Textarea::make('message')
                     ->required()
                     ->columnSpanFull(),

@@ -14,11 +14,16 @@ class ContactMessageInfolist
                 TextEntry::make('name'),
                 TextEntry::make('company')
                     ->placeholder('-'),
+                TextEntry::make('business_type')
+                    ->label('Business type')
+                    ->placeholder('-'),
                 TextEntry::make('email')
-                    ->label('Email address'),
+                    ->label('Email address')
+                    ->placeholder('-'),
                 TextEntry::make('phone')
                     ->placeholder('-'),
-                TextEntry::make('subject'),
+                TextEntry::make('subject')
+                    ->placeholder('-'),
                 TextEntry::make('message')
                     ->columnSpanFull(),
                 TextEntry::make('status'),

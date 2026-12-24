@@ -43,7 +43,7 @@
             <div>
                 <h3>{{ __('site.contact') }}</h3>
                 @if(!empty($options['location']))
-                    <span class="de-foot-link"><x-de-icon name="location"/><bdi>{{ $options['location'] }}</bdi></span>
+                    <span class="de-foot-link"><x-de-icon name="location"/><bdi lang="en" dir="ltr">{{ $options['location'] }}</bdi></span>
                 @endif
                 @if($phone)
                     <a class="de-foot-link" href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}"><x-de-icon name="phone"/><bdi dir="ltr">{{ $phone }}</bdi><x-de-icon name="arrow"/></a>
@@ -57,13 +57,15 @@
             </div>
         </div>
         <div class="de-legal">
-            <span dir="ltr" lang="en">© {{ date('Y') }} DE — AI Sales &amp; Automation Solutions. All rights reserved.</span>
-            @foreach(['privacy','terms'] as $key)
-                @php($url = $options[$key.'_url_'.app()->getLocale()] ?? $options[$key.'_url'] ?? null)
-                @if($validLink($url))
-                    <a class="de-foot-link" href="{{ $url }}"><x-de-icon :name="$key"/>{{ __('site.'.$key) }}<x-de-icon name="arrow"/></a>
-                @endif
-            @endforeach
+            <span dir="ltr" lang="en">© {{ date('Y') }} Digital East — AI Sales &amp; Automation Solutions. All rights reserved.</span>
+            @php
+                $privacyUrl = $options['privacy_url_'.app()->getLocale()] ?? $options['privacy_url'] ?? null;
+                $termsUrl = $options['terms_url_'.app()->getLocale()] ?? $options['terms_url'] ?? null;
+            @endphp
+            <a class="de-foot-link" href="{{ $validLink($privacyUrl) ? $privacyUrl : route('privacy') }}"><x-de-icon name="privacy"/>{{ __('site.privacy') }}<x-de-icon name="arrow"/></a>
+            @if($validLink($termsUrl))
+                <a class="de-foot-link" href="{{ $termsUrl }}"><x-de-icon name="terms"/>{{ __('site.terms') }}<x-de-icon name="arrow"/></a>
+            @endif
         </div>
     </div>
 </footer>

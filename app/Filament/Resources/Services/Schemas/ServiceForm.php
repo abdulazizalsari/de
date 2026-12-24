@@ -37,8 +37,33 @@ class ServiceForm
                 Textarea::make('content_ar')
                     ->label('Arabic content')
                     ->columnSpanFull(),
+                Textarea::make('problem')
+                    ->label('English problem')
+                    ->columnSpanFull(),
+                Textarea::make('problem_ar')
+                    ->label('Arabic problem')
+                    ->columnSpanFull(),
+                Textarea::make('solution')
+                    ->label('English solution')
+                    ->columnSpanFull(),
+                Textarea::make('solution_ar')
+                    ->label('Arabic solution')
+                    ->columnSpanFull(),
+                Textarea::make('example')
+                    ->label('English illustrative example')
+                    ->columnSpanFull(),
+                Textarea::make('example_ar')
+                    ->label('Arabic illustrative example')
+                    ->columnSpanFull(),
+                TextInput::make('audience')
+                    ->label('English audience (best for)'),
+                TextInput::make('audience_ar')
+                    ->label('Arabic audience (best for)'),
                 FileUpload::make('image')
-                    ->image(),
+                    ->image()
+                    ->disk('public')
+                    ->directory('services')
+                    ->helperText('Optional landing-page image. A file named service-{slug} in public/images/generated/ takes priority.'),
                 TextInput::make('seo_title'),
                 TextInput::make('seo_title_ar'),
                 Textarea::make('seo_description')

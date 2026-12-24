@@ -30,7 +30,15 @@ class HomeController extends Controller
     {
         abort_unless($service->is_published, 404);
 
-        return view('services.show', compact('service'));
+        return view('services.show', [
+            'service' => $service,
+            'others' => Service::query()
+                ->where('is_published', true)
+                ->whereKeyNot($service->getKey())
+                ->orderBy('sort_order')
+                ->limit(3)
+                ->get(),
+        ]);
     }
 
     public function products(): View
